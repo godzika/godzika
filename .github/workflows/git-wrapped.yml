@@ -1,0 +1,25 @@
+name: git wrapped
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # every day at 06:00 UTC
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: godzika/git-wrapped@v1
+        with:
+          # Without a WRAPPED_TOKEN secret only public repositories count.
+          # To include private ones, add a fine-grained token with read-only
+          # "Contents" access to all repositories as a secret named WRAPPED_TOKEN.
+          token: ${{ secrets.WRAPPED_TOKEN || github.token }}
+          # Your login and profile name are matched automatically.
+          authors: |
+            Luka
